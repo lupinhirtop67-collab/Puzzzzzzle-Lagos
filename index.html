@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE LOCK // FOR LAGOS</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap');
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background: #050505;
+            color: #00ffcc;
+            font-family: 'JetBrains Mono', monospace;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            background-image: 
+                linear-gradient(rgba(0, 255, 204, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 204, 0.03) 1px, transparent 1px);
+            background-size: 30px 30px;
+        }
+
+        .box {
+            width: 90%;
+            max-width: 600px;
+            background: rgba(10, 10, 10, 0.9);
+            border: 1px solid #00ffcc;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 0 40px rgba(0, 255, 204, 0.15), inset 0 0 20px rgba(0, 255, 204, 0.05);
+            text-align: center;
+            position: relative;
+        }
+
+        .header {
+            font-size: 0.8em;
+            opacity: 0.5;
+            margin-bottom: 30px;
+            letter-spacing: 3px;
+            border-bottom: 1px solid #222;
+            padding-bottom: 15px;
+        }
+
+        .stage-title {
+            font-size: 1.5em;
+            color: #fff;
+            margin-bottom: 15px;
+            text-shadow: 0 0 10px rgba(0, 255, 204, 0.5);
+        }
+
+        .clue {
+            font-size: 1.1em;
+            margin-bottom: 25px;
+            line-height: 1.6;
+            color: #ccc;
+        }
+
+        .clue-code {
+            color: #ff0050;
+            font-weight: bold;
+            font-size: 1.3em;
+            display: block;
+            margin-top: 10px;
+            letter-spacing: 4px;
+        }
+
+        input {
+            width: 100%;
+            padding: 15px;
+            background: #000;
+            border: 1px solid #333;
+            color: #00ffcc;
+            font-family: inherit;
+            font-size: 1.1em;
+            text-align: center;
+            outline: none;
+            margin-bottom: 15px;
+            border-radius: 4px;
+        }
+
+        input:focus {
+            border-color: #00ffcc;
+            box-shadow: 0 0 15px rgba(0, 255, 204, 0.2);
+        }
+
+        button {
+            padding: 15px 40px;
+            background: #00ffcc;
+            color: #000;
+            border: none;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 1.1em;
+            cursor: pointer;
+            border-radius: 4px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: all 0.2s;
+        }
+
+        button:hover {
+            background: #fff;
+            box-shadow: 0 0 20px #00ffcc;
+        }
+
+        .error {
+            color: #ff0050;
+            margin-top: 15px;
+            font-size: 0.9em;
+            height: 20px;
+        }
+
+        .hidden { display: none; }
+
+        .win-screen {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: #000;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border-radius: 8px;
+            z-index: 10;
+            animation: flash 0.5s ease-out;
+        }
+
+        .win-screen h1 {
+            color: #00ffcc;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            text-shadow: 0 0 20px #00ffcc;
+        }
+
+        .win-screen p {
+            color: #fff;
+            font-size: 1.2em;
+        }
+
+        @keyframes flash {
+            0% { background: #00ffcc; color: #000; }
+            100% { background: #000; color: #00ffcc; }
+        }
+
+        /* Keypad visual */
+        .keypad-hint {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            font-size: 0.8em;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="box">
+        <div class="header">SECTOR 7G // SECURITY TERMINAL // TARGET: LAGOS</div>
+
+        <!-- Stage 1 -->
+        <div id="stage1">
+            <div class="stage-title">STAGE 1: THE RIDDLE</div>
+            <div class="clue">
+                I have keys, but open no locks.<br>
+                I have space, but no room.<br>
+                You can enter, but never leave.<br>
+                What am I?
+            </div>
+            <input type="text" id="ans1" placeholder="TYPE YOUR ANSWER...">
+            <button onclick="checkStage1()">UNLOCK</button>
+            <div class="error" id="err1"></div>
+        </div>
+
+        <!-- Stage 2 -->
+        <div id="stage2" class="hidden">
+            <div class="stage-title">STAGE 2: THE CIPHER</div>
+            <div class="clue">
+                Decode this Caesar shift (+3):
+                <span class="clue-code">ELJRU</span>
+            </div>
+            <input type="text" id="ans2" placeholder="TYPE DECODED WORD...">
+            <button onclick="checkStage2()">UNLOCK</button>
+            <div class="error" id="err2"></div>
+        </div>
+
+        <!-- Stage 3 -->
+        <div id="stage3" class="hidden">
+            <div class="stage-title">STAGE 3: THE FINAL KEY</div>
+            <div class="clue">
+                What is the name of the person this terminal was built for?
+            </div>
+            <input type="text" id="ans3" placeholder="TYPE THE NAME...">
+            <button onclick="checkStage3()">UNLOCK</button>
+            <div class="error" id="err3"></div>
+        </div>
+
+        <!-- Win -->
+        <div id="win" class="win-screen hidden">
+            <h1>ACCESS GRANTED</h1>
+            <p>You cracked the lock, Lagos.</p>
+            <p style="margin-top:20px; font-size:0.9em; color:#888;">— Built by your friend</p>
+        </div>
+    </div>
+
+    <script>
+        function checkStage1() {
+            const val = document.getElementById('ans1').value.trim().toLowerCase();
+            const err = document.getElementById('err1');
+            // Answer: keyboard
+            if (val === 'keyboard' || val === 'a keyboard' || val === 'tastatura') {
+                document.getElementById('stage1').classList.add('hidden');
+                document.getElementById('stage2').classList.remove('hidden');
+                err.innerText = '';
+            } else {
+                err.innerText = 'ACCESS DENIED. TRY AGAIN.';
+            }
+        }
+
+        function checkStage2() {
+            const val = document.getElementById('ans2').value.trim().toLowerCase();
+            const err = document.getElementById('err2');
+            // Caesar +3 decode: ELJRU -> BINGO
+            if (val === 'bingo') {
+                document.getElementById('stage2').classList.add('hidden');
+                document.getElementById('stage3').classList.remove('hidden');
+                err.innerText = '';
+            } else {
+                err.innerText = 'WRONG SHIFT. TRY AGAIN.';
+            }
+        }
+
+        function checkStage3() {
+            const val = document.getElementById('ans3').value.trim().toLowerCase();
+            const err = document.getElementById('err3');
+            // Answer: lagos
+            if (val === 'lagos') {
+                document.getElementById('stage3').classList.add('hidden');
+                document.getElementById('win').classList.remove('hidden');
+            } else {
+                err.innerText = 'IDENTITY MISMATCH.';
+            }
+        }
+
+        // Enter key submits current stage
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                if (!document.getElementById('stage1').classList.contains('hidden')) checkStage1();
+                else if (!document.getElementById('stage2').classList.contains('hidden')) checkStage2();
+                else if (!document.getElementById('stage3').classList.contains('hidden')) checkStage3();
+            }
+        });
+    </script>
+</body>
+</html>
